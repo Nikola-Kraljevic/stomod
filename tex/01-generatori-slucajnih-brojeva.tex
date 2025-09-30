@@ -1,0 +1,466 @@
+\documentclass[12pt,a4paper]{amsart}
+
+
+\usepackage{amsmath, nicefrac, amsthm, verbatim, amsfonts, amssymb, xcolor, bbm}
+\usepackage{graphics, xspace, enumerate}
+%\usepackage{stix}
+%\usepackage{dsfont}%this is for nicer double-stroke letters
+\usepackage[a4paper,margin=3cm]{geometry}%this is for easy margins
+%\usepackage{marginnote}%this is for simple marginal notes \marginnote{...}
+%\usepackage[notcite,notref]{showkeys}
+\usepackage{tikz}
+\usepackage{algorithm}
+\makeatletter
+\renewcommand{\ALG@name}{Algoritam}
+\makeatother
+\usepackage{algpseudocode}
+\usepackage{tkz-euclide}
+\usepackage[absolute,overlay]{textpos}
+\usepackage{caption}
+\usepackage[labelformat=simple]{subcaption}
+\renewcommand{\thesubfigure}{(\rm \alph{subfigure})}
+
+
+
+\usepackage[bb=boondox]{mathalfa}
+
+\usepackage{graphicx}
+%\usepackage[a4paper,colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue,bookmarksopen=true,unicode=true,pdffitwindow=true]{hyperref}
+\usepackage[colorlinks=true,citecolor=red,urlcolor=red,linkcolor=black,bookmarksopen=true,unicode=true,pdffitwindow=true]{hyperref}
+%+\usepackage[english]{babel}
+\usepackage[croatian]{babel}
+\usepackage[languagenames,fixlanguage]{babelbib}
+
+% ---------------------------------- listings ---------------------------------------
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.96}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+% ---------------------------------- listings ---------------------------------------
+
+
+
+%\hypersetup{pdfauthor={}}
+%\hypersetup{pdftitle={Capacity of the range of random walks on groups}}
+
+\hyphenation{Austau-schdienst}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorem}[section]
+\newtheorem{corollary}[theorem]{Korolar}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{proposition}[theorem]{Propozicija}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Napomena}
+\newtheorem{example}[theorem]{Primjer}
+\newtheorem{definition}[theorem]{Definicija}
+\newtheorem{exercise}[theorem]{Zadatak}
+\newtheorem{solution}[theorem]{Rješenje}
+\newtheorem*{solution*}{Rješenje}
+\newtheorem*{remark*}{Napomena}
+
+
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Capa}{\operatorname{Cap}}
+\newcommand{\Var}{\operatorname{Var}}
+
+
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbjedan}{\mathbbm{1}}
+
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calU}{\mathcal{U}}
+
+
+\newcommand{\aps}[1]{\vert #1 \vert}
+\newcommand{\APS}[1]{\left\vert #1 \right\vert}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\FLOOR}[1]{\bigg\lfloor #1 \bigg\rfloor}
+\newcommand{\ceil}[1]{\lceil #1 \rceil}
+\newcommand{\CEIL}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\OBL}[1]{\left( #1 \right)}
+\newcommand{\obl}[1]{\bigg( #1 \bigg)}
+\newcommand{\UGL}[1]{\left[ #1 \right]}
+\newcommand{\ugl}[1]{\bigg[ #1 \bigg]}
+\newcommand{\VIT}[1]{\left\{ #1 \right\}}
+\newcommand{\vit}[1]{\bigg\{ #1 \bigg\}}
+\newcommand{\FJA}[2]{#1\!\OBL{#2}}
+\newcommand{\FJADEF}[3]{{#1}:{#2}\to{#3}}
+
+
+
+\newcommand{\downto}{\downarrow}
+%\newcommand\Leb{\operatorname{Leb}}
+%\newcommand\supp{\operatorname{supp}}
+\newcommand\id{\operatorname{id}}
+\newcommand\diag{\mathrm{diag}}
+
+\numberwithin{equation}{section}
+
+
+
+\begin{document}
+
+
+\section{Generiranje slučajnih varijabli}\label{sec:generiranje_sl_var}
+
+\subsection{Pseudoslučajni brojevi}\label{sec:pseudoslucajni_brojevi}
+Slučajan događaj je događaj koji se ne može predvidjeti.
+Zamislimo eksperiment s dvije igraće kocke, svaka označena brojevima od 1 do 6, koje bacimo 100 puta, pri čemu bilježimo njihove zbrojeve.
+Takav eksperiment možemo smatrati \textbf{pravim generatorom slučajnih brojeva} (eng. \textit{True Random Number Generator}, TRNG), koji prate određenu distribuciju.
+Potreba za slučajnim uzorcima vidljiva je iz činjenice da je u razdoblju od 1920. do 1950. godine objavljen niz knjiga čiji je jedini sadržaj bio slučajan niz brojeva.
+Prije pojave računalnih generatora slučajnih brojeva, ovakve su publikacije bile nužan izvor za znanstvenike, inženjere i kriptografe.
+Jedna od takvih knjiga je \cite[A Million Random Digits with 100,000 Normal Deviates]{wikipedia_million_random_digits}, knjiga od 400 stranica, pri čemu svaka stranica sadrži 250 brojeva.
+Kako su se računala razvijala i postajala sve dostupnija, počeli su se sve više koristiti računalni generatori slučajnih brojeva.
+
+Za razliku od TRNG-a, \textbf{generator pseudo slučajnih brojeva} (eng. Pseudo Random Number Generator, PRNG) je determinističan proces.
+Ako ste ikada pisali nedeterministički algoritam, velike su šanse da ste već koristili neki oblik PRNG-a.
+Da bi PRNG generirao niz, potrebno mu je dati početnu vrijednost, tzv. \textbf{seed}.
+Zbog determinističke prirode PRNG-a, svaki \textit{seed} uvijek proizvodi identičan niz brojeva.
+\begin{remark*}
+	Ako ste koristili generator slučajnih brojeva bez eksplicitnog unošenja \textit{seed}-a, vjerojatno se on interno inicijalizira promatranjem nekog trenutnog stanja računala, poput trenutnog vremena.
+	Iz izvornog kôda \textit{openjdk}-a vidimo takvo instanciranje PRNG-a bez \textit{seed}-a:
+	\begin{lstlisting}[language=Java]
+    public class Random
+           implements RandomGenerator,
+                      java.io.Serializable {
+        // ...
+        public Random() {
+            this(seedUniquifier() ^ System.nanoTime());
+        }
+        // ...
+    }
+\end{lstlisting}
+\end{remark*}
+
+U svijetu kriptografije, takav način inicijalizacije PRNG-a smatra se nedovoljno sigurnim.
+Razlog leži u tome što, ako napadač uspije doći do korištenog \textit{seed}-a, može lako rekonstruirati kriptografski ključ.
+Budući da računala "prate" vrijeme izraženo kao broj sekundi od 1. siječnja 1970. napadaču je dovoljno isprobati sve moguće sekunde u određenom(kratkom) vremenskom intervalu da bi probio enkripciju.
+
+Svijet kriptografije rješava ovaj problem tako da inicijaliziraju PRNG sa TRNG-om.
+Na primjer, popularan softver za ostvarivanje \textit{ssh} veze sa udaljenim serverom po nazivu \textit{PuTTY}, pri generiranju \textit{ssh} ključa zatraži korisnika da nasumično pomiče miš u određenom prozoru i time se inicijalizira PRNG koji generira ključ (Slika \ref{fig:putty}).
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\textwidth]{gfx/generiranje-slucajnih-varijabli/putty.png}
+	\caption{Generiranje ključeva u \textit{PuTTY}}
+	\label{fig:putty}
+\end{figure}
+
+Tvrtka \textit{Cloudflare}, za generiranje kriptografskih ključeva ima \cite[zid lava lampi]{cloudflare_lava_lamps} te kameru koja snima te lampe, trenutno stanje lava lampi koriste za generiranje šuma potrebnog za sigurnu enkripciju.
+
+U kontekstu statističke analize podataka nemamo stvarnu potrebu za TRNG-ovima, ono što nas zanima su prvenstveno statistička svojstva PRNG-ova.
+Primjeri iz svijeta kriptografije koje smo spomenuli poslužili su samo kako bismo vidjeli na koji se način TRNG-ovi i PRNG-ovi mogu kombinirati te kako bismo jasnije uočili razlike među njima.
+Važno je naglasiti da je početna točka svih biblioteka za generiranje slučajnih uzoraka PRNG koji generira uniformno distribuirane uzorke.
+U nastavku ćemo se osvrnuti na povijesni razvoj PRNG algoritama.
+
+\subsection{Povijest pseudo slučajnih generatora}\label{sec:povijest_pseudo_slucajnih_generatora}
+
+Jedan od prvih PRNG-a razvio je John von Neumann 1949. godine, poznat kao \textbf{Metoda srednjih kvadrata}.
+Da bismo generirali niz slučajnih brojeva sa $n$ znamenki, prvo odaberemo neki početni broj sa $n$ znamenki (\textit{seed}), zatim ga kvadriramo i uzmemo srednjih $n$ znamenki rezultata kao sljedeći broj u nizu.
+John von Neumann je bio svjesan da ovakva metoda nema dobra statistička svojstva, razvio je algoritam čisto da ne mora čitati "prave" slučajne brojeve iz tablica.
+Metoda srednjih kvadrata je osjetljiva na odabir \textit{seed}-a te zna zapeti u petlji.
+Npr. za $n = 4$ i $seed=54$:
+
+\begin{equation*} % TODO fixat fooking primjere ne kuzim
+	54 \rightarrow {\color{gray}00}2916{\color{gray}00} \rightarrow {\color{gray}0}{\color{gray}8}5030{\color{gray}56}  \rightarrow {\color{gray}25}3009{\color{gray}00}   \rightarrow {\color{gray}09}0540{\color{gray}81} \rightarrow \cdots
+\end{equation*}
+
+Bez ulaska u detaljnu analizu statističkih svojstava prethodnog algoritma, prijeđimo na još jednu povijesno značajnu metodu tzv. \textbf{Linearan kongruentan generator (LCG)}.
+Ovaj PRNG može se opisati jednostavnom rekurzijom:
+
+\begin{equation*}
+	X_{n + 1} = (a X_n + c) \; \text{mod} \; m,
+\end{equation*}
+pri čemu \textit{seed} čini skup parametara $X_0, a, c, m \in \mathbb{N}$.
+LCG je također osjetljiv na odabir \textit{seed}-a te u nekim slučajevima može zapeti u kratkoj petlji.
+Jedan od povijesno najpoznatijih LCG-ova je \textbf{RANDU}, definiran sljedećom formulom: % TODO double checkaj jeli baza na 31 ili na 32
+\begin{equation*}
+	X_{n + 1} = (65539 \cdot X_n) \; \text{mod} \; 2^{31},
+\end{equation*}
+pri čemu $X_0$ mora biti neparan broj.
+Razlog odabira upravo ovih konstanti leži u tehničkim detaljima implementacije.
+Naime, vrijedi $65539 = 2^{16} + 3$, a u to vrijeme korišteni su 32-bitni procesori(\textit{single core}, nizak \textit{clock rate}), što je omogućilo da se RANDU učinkovito implementira pomoću \textit{bitwise} operacija.
+% TODO implementiraj ovo u Cu i naljepi
+
+RANDU generira brojeve iz intervala $[0, 2^{31}\rangle $, te kada bismo svaki broj podjelili sa $2^{31}$ dobili bismo brojeve iz intervala $[0, 1\rangle $.
+Naizgled, RANDU se ponaša dobro, ali tek detaljnijom alanizom vidimo problem.
+Ako uzmemo uređene trojke $(X_n, X_{n+1}, X_{n+2})$ iz uzorka koje je generirao RANDU sa \textit{seed}-om $X_0 = 1$ te promatramo te točke u 3D prostoru, iz određene točke gledišta ćemo vidjeti da te točke leže na paralelnim ravninama (Slika \ref{fig:randu_3d_plot}).
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{gfx/generiranje-slucajnih-varijabli/randu_3d_plot.pdf}
+	\caption{RANDU sekvenca očito nije IID}
+	\label{fig:randu_3d_plot}
+\end{figure}
+RANDU generator je prolazio mnoge statističke testove, no padao je tek na test posebno napravljen za LCG-ove, tzv. spektralni test.
+Kod LCG-ova vrijedi pravilo: što je manja separacija paralelnih hiperravnina, to je generator bolji.
+Donald Knuth je 1969. godine prvi uveo kolekciju statističkih testova za procjenu kvalitete PRNG-ova, a 1995. godine George Marsaglia je tu kolekciju proširio na 15 testova poznatih kao \textit{DIEHARD} testovi.
+Nemogućnost mijenjanja parametara \textit{DIEHARD} testova dovela je 2007. godine do stvaranja C biblioteke \textit{TestU01}.
+
+\subsection{Rlang implementacija uniformnog generatora}\label{rlang_implementacija_uniformnog_generatora}
+U jeziku R, funkcija koja generira uniformno distribuirane brojeve je \textbf{runif(n, min = 0, max = 1)}, gdje je $n$ duljina vektora kojeg želimo generirati.
+Slično kao u javi, nije nužno prosljediti \textit{seed} ali se on internalno inicjalizira na neki način, i pokretanjem \textbf{runif(1)} svaki put dobijemo drugi rezultat.
+Ovako možemo postaviti željeni \textit{seed}:
+\begin{lstlisting}[language=bash]
+> set.seed(1)
+> runif(5)
+[1] 0.2655087 0.3721239 0.5728534 0.9082078 0.2016819
+> set.seed(1)
+> runif(5)
+[1] 0.2655087 0.3721239 0.5728534 0.9082078 0.2016819
+\end{lstlisting}
+Nakon pokretanja prvog \textbf{runif(5)} internalno stanje generatora se promjenilo, te smo morali ponovno pozvati \textbf{set.seed(1)} kako bi smo dobili isti vektor.
+
+Rlang implementacija koristi  \textit{lag-1 Multiply With Carry} (MWC) generatore za \textbf{runif}.
+\begin{definition}[\textit{lag-1} Multiply With Carry generator]
+	Neka su zadani parametri $a \in \mathbb{N}$, $b \in \mathbb{N}$,
+	te početne vrijednosti $x_0 \in \langle 0, b-1\rangle$ i $c_0 \in \langle 0, a-1 \rangle$.
+	\textit{Lag-1} Multiply-With-Carry (MWC) generator definiran je rekurzijom:
+	\begin{equation*}
+		x_n = (a \, x_{n-1} + c_{n-1}) \bmod b,
+		\quad
+		c_n = \left\lfloor \frac{a \, x_{n-1} + c_{n-1}}{b} \right\rfloor,
+	\end{equation*}
+	Ovim postupkom generira se niz parova
+
+	\begin{equation*}
+		\{(x_1, c_1), (x_2, c_2), \dots\},
+	\end{equation*}
+
+	gdje $x_n$ predstavlja novu vrijednost stanja, a $c_n$ pripadajući prijenos (carry) u koraku $n$.
+\end{definition}
+
+Izvorni kod za \textbf{runif} izgleda ovako:
+\begin{lstlisting}[language=C]
+// runif.c
+#include "nmath.h"
+
+double runif(double a, double b)
+{
+    if (!R_FINITE(a) || !R_FINITE(b) || b < a)	ML_ERR_return_NAN;
+
+    if (a == b) return a;
+    else {
+        double u;
+        do {u = unif_rand();} while (u <= 0 || u >= 1);
+        return a + (b - a) * u;
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=C]
+// Implementacija unif_rand ...
+static unsigned int I1=1234, I2=5678;
+
+void set_seed(unsigned int i1, unsigned int i2) {
+    I1 = i1; I2 = i2;
+}
+
+void get_seed(unsigned int *i1, unsigned int *i2) {
+    *i1 = I1; *i2 = I2;
+}
+
+double unif_rand(void) {
+    I1= 36969*(I1 & 0177777) + (I1>>16);
+    I2= 18000*(I2 & 0177777) + (I2>>16);
+    return ((I1 << 16)^(I2 & 0177777)) * 2.328306437080797e-10;
+}
+\end{lstlisting}
+
+Na linijama 13 i 14 imamo dva nezavisna MWC generatora.
+Parametri generatora su $b_{1,2} = 16$, $a_1 = 36969$ i $a_2 = 18000$.
+U varijablama I1 i I2 se čuva internalno stanje MWC generatora, koje se inicijalizira u nekom višem kontekstu.
+Gornjih 16 bitova (I1 $\gg$ 16) predstavljaju $c_{n-1}$ dok dojnih 16 bitova (I1 \& 0177777 $\equiv$ I1 \& 0$\times$FFFF) predstavlja $x_{n-1}$.
+Rezultat množenja $ax_{n-1} + c_{n-1}$ je 32 bitni broj gdje je
+\begin{itemize}
+	\item gornjih 16 bitova cijeli dio pri dijeljenju sa $2^{16} \quad c_{n} \gets \left\lfloor \frac{a \, x_{n-1} + c_{n-1}}{2^{16}} \right\rfloor$
+	\item dojnih 16 bitova ostatak pri djeljenju sa $2^{16} \quad x_n \gets ax_{n-1} + c_{n-1} \text{ mod } 2^{16}$
+\end{itemize}
+Na kraju ovih transformacija imamo XOR operaciju.
+Na liniji 15 dohvaćamo $x^{(1)}_{n}$(donjih 16 bitova) tako da ih pomaknemo na gornji dio registra (\textbf{I1 $\ll$ 16}), $x^{(2)}_{n}$ dohvatimo sa bitmaskom i kombiniramo ta dva izlaza sa XOR operacijom i reskaliramo na interval $[0,1\rangle$.
+Ovakav generator ima periode koji kreću od redova veličine $\sim 2^{60}$ jer kombiniramo dva generatora koji rade u modulo $2^{16}$ aritmetici.
+Iako se možda mogu detektirati paralelne hiperravnine spektralnim testom, udaljenost ravnina je puno manja nego kod RANDU generatora, ili pojedinih MWC generatora.
+
+% TODO remove newpage
+\newpage
+\subsection{Metoda inverza}\label{sec:metoda_inverza}
+
+Neka je $ X $ slučajna varijabla s funkcijom gustoćoe $ f $ (eng. \textit{probability density function}, PDF) i funkcijom razdioboe $ F $ (\textit{cumulative distribution function}, CDF).
+Znamo da vrijedi:
+$$
+	F(x) = \int_{-\infty}^{x} f(t) \, dt
+$$
+Pretpostavimo da $ F $ ima inverz. Definiramo slučajnu varijablu $ X := F^{-1}(U) $ gdje je $ U \sim U(0,1) $.
+Koju razdiobu ima slučajna varijabla $ X $?
+
+\begin{align*}
+	F_X(x) & = P(X \leq x) = P(F^{-1}(U) \leq x)                            \\
+	       & = P(F(F^{-1}(U)) \leq F(x)) = P\left(U \leq F(x)\right) = F(x)
+\end{align*}
+Koristili smo svojstva:
+\begin{itemize}
+	\item  $F$ je monotona. % TODO ovo inkorporirat nekako u align
+	\item  Budući da ima inverz, $ F $ je strogo rastuća i $ F \circ F^{-1} = \text{id} $.
+	\item  $U$ je uniformna na $[0,1]$, dakle $ F(x) \in (0,1) $ jer $ F : \mathbb{R} \to [0,1] $.
+\end{itemize}
+$ X $ upravo prati razdiobu zadanu s $ F $.
+
+\begin{example}
+
+	$X \sim \text{Exp}(\lambda)$, $\lambda > 0$
+
+	\begin{align*}
+		F(x)           & = 1 - e^{-\lambda x}, \quad x > 0 \\
+		y              & = 1 - e^{-\lambda x}              \\
+		e^{-\lambda x} & = 1 - y                           \\
+		-\lambda x     & = \log(1-y)                       \\
+		x              & = -\frac{\log(1-y)}{\lambda}      \\
+		F^{-1}(x)      & = -\frac{\log(1-x)}{\lambda}
+	\end{align*}
+	Generiramo uniformnu slučajnu varijablu $U$ i primijenimo transformaciju
+	$$
+		-\frac{\log(1-U)}{\lambda},
+	$$
+	pri čemu dobivamo slučajnu varijablu koja prati razdiobu $\text{Exp}(\lambda)$.
+
+	\begin{lstlisting}[language=R]
+lambda <- 2
+n <- 10000
+U <- runif(n, min = 0, max = 1)
+X <- -log(1 - U) / lambda
+\end{lstlisting}
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.5\textwidth]{gfx/generiranje-slucajnih-varijabli/exponential_histogram.pdf}
+		\caption{Rezultat inverzne transformacije za eksponencijalnu distribuciju.}
+		\label{fig:exponential_histogram.pdf}
+	\end{figure}
+
+\end{example}
+Što kada $F$ nema inverz?
+Metoda inverzne transformacije može se generalizirati korištenjem tzv. generaliziranog inverza.
+Generalizirani inverz od $F$ definiramo na sljedeći način:
+$$
+	F^{-1}(u) = \inf \{ x : F(x) \ge u \}
+$$
+\begin{example}
+
+	$$
+		X \sim
+		\begin{pmatrix}
+			1   & 2   & 3   & 4   \\
+			0.1 & 0.2 & 0.3 & 0.4
+		\end{pmatrix}
+	$$
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.8\textwidth]{gfx/generiranje-slucajnih-varijabli/CDF_tablice.pdf}
+		\caption{CDF diskretne slucajne varijable $X$}
+		\label{fig:discrete_cdf}
+	\end{figure}
+
+	$$
+		F^{-1}(u) = \inf \{ x : F(x) \ge u \}
+	$$
+	\begin{align*}
+		F^{-1}(0.01) & = 1 & F^{-1}(0.5)  & = 3 \\
+		F^{-1}(0.05) & = 1 & F^{-1}(0.3)  & = 2 \\
+		F^{-1}(0.1)  & = 1 & F^{-1}(0.4)  & = 3 \\
+		F^{-1}(0.6)  & = 3 & F^{-1}(0.61) & = 4
+	\end{align*}
+
+	Ako sada uzmemo $U \sim \calU (0,1)$, opet vrijedi svojstvo metode inverza $F^{-1}(\calU)$ prati distribuciju od $X$.
+
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.8\textwidth]{gfx/generiranje-slucajnih-varijabli/inverz_CDF_tablice.pdf}
+		\caption{Inverz CDF-a diskretne slučajne varijable $X$}
+		\label{fig:discrete_cdf_inverse}
+	\end{figure}
+
+\end{example}
+
+\begin{example}
+	Dokaz da $F^{-1}(U)$ ima istu distribuciju kao $X$ čija je funkcija razdiobe:
+	$$
+		U \sim \calU(0,1)
+	$$
+	$$
+		X = F^{-1}(U)
+	$$
+	\begin{align*}
+		P(X \leq x) & = P(F^{-1}(U) \leq x) = P(\inf \{ y : F(y) \ge U \} \leq x) \\
+		            & = P(F(x) \geq U)  = F(x)
+	\end{align*}
+    $X$ ima CDF $F$.
+\end{example}
+
+\begin{example}
+    Logisticka distribucija % TODO nastaviti od kraja 9 str pa na dalje
+\end{example}
+
+\begin{remark}
+    Logistička: distribucije ima sličan oblik kao normalna, ali ima teže repove. CDF logističke distribucije je izvedena logistička funkcija koja se koristi u logističkoj regresiji (i feedforward neuronskim mrežama).
+\end{remark}
+
+
+
+
+
+% TODO remove newpage
+\newpage
+\subsection{Općenite metode transformacije}\label{sec:opcenite_transformacije}
+% U ovom poglavlju ćemo koristiti \cite{elezovic}
+
+
+
+% TODO remove newpage
+\newpage
+\subsection{Accept-reject metoda}\label{sec:AR_metoda}
+
+
+\end{document}

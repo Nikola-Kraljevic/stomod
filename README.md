@@ -1,0 +1,3 @@
+# Stohastičko modeliranje
+
+TODO upute
